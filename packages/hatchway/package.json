@@ -66,9 +66,9 @@
   },
   "devDependencies": {
     "@hatchway/signing-ui": "workspace:*",
-    "@types/node": "24.19.2",
-    "hardhat": "3.22.0",
+    "@types/node": "24.19.4",
+    "hardhat": "3.24.0",
     "typescript": "6.0.3",
-    "vitest": "5.1.1"
+    "vitest": "5.1.2"
   }
 }
