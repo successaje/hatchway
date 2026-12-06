@@ -66,8 +66,8 @@ importers:
         specifier: 1.1.1
         version: 1.1.1
       viem:
-        specifier: 2.58.1
-        version: 2.58.1(typescript@6.0.3)(zod@3.25.76)
+        specifier: 2.58.8
+        version: 2.58.8(typescript@6.0.3)(zod@3.25.76)
     devDependencies:
       '@hatchway/signing-ui':
         specifier: workspace:*
@@ -1716,8 +1716,8 @@ packages:
   util-deprecate@1.0.2:
     resolution: {integrity: sha512-EPD5q1uXyFxJpCrLnCc1nHnq3gOa6DZBocAIiI2TaSCA7VCJ1UJDMagCzIkXNsUYfD1daK//LTEQ8xiIbrHtcw==}
 
-  viem@2.58.1:
-    resolution: {integrity: sha512-8qzo5+rbG4Sr9/MvUit9g0r/0H25suExk5WEBOzqXoTu7nYfm8EpgCTtpqQAlu8HkBmz96clZHfN7RkXKT3a1g==}
+  viem@2.58.8:
+    resolution: {integrity: sha512-kQBP9j2gkL1j+eCIV3qs+cfS2NvltlNX2BcJ2C1qKlCIjP6ibqvIlZSJN8OJ+CR8j/pJpUUoG97179upObcw3g==}
     peerDependencies:
       mppx: '>=0.17.0'
       typescript: '>=5.0.4'
@@ -3439,7 +3439,7 @@ snapshots:
 
   util-deprecate@1.0.2: {}
 
-  viem@2.58.1(typescript@6.0.3)(zod@3.25.76):
+  viem@2.58.8(typescript@6.0.3)(zod@3.25.76):
     dependencies:
       '@noble/curves': 1.9.1
       '@noble/hashes': 1.8.0
