@@ -41,11 +41,11 @@ npm link ./packages/hatchway
 instead, pack it into a tarball:
 
 ```bash
-pnpm --filter hatchway pack --pack-destination .
+pnpm -C packages/hatchway pack --pack-destination "$PWD"
 ```
 
 ```bash
-npm install --global ./hatchway-0.1.0.tgz
+npm install --global ./hatchway-0.1.1.tgz
 ```
 
 The package bundles the browser page, so there is no separate frontend to build or serve.

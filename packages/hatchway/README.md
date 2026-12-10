@@ -17,6 +17,9 @@ hatchway hardhat run scripts/deploy.ts --network sepolia
 
 # One compiled contract, with constructor arguments
 hatchway deploy MyToken --rpc-url http://127.0.0.1:8545 --args "My Token" MTK 1000000
+
+# ... and publish its source on Sourcify once it is deployed (Foundry projects)
+hatchway deploy MyToken --rpc-url sepolia --verify --args "My Token" MTK 1000000
 ```
 
 The command prints a link to a page served from `127.0.0.1`. Open it in the browser where
@@ -43,7 +46,7 @@ The plugin does nothing unless Hardhat is started by `hatchway hardhat`.
 | ------------------ | -------------------------------------------------------------------------- |
 | `hatchway forge`   | Runs `forge script` with your wallet as the sender                         |
 | `hatchway hardhat` | Runs any Hardhat 3 task (scripts, Ignition) with your wallet as the signer |
-| `hatchway deploy`  | Deploys one compiled contract                                              |
+| `hatchway deploy`  | Deploys one compiled contract; `--verify` publishes its source             |
 | `hatchway connect` | Serves a wallet-backed local RPC endpoint for other tools (cast, viem, …)  |
 | `hatchway doctor`  | Checks your environment                                                    |
 | `hatchway chains`  | Lists well-known networks                                                  |

@@ -1,6 +1,6 @@
 {
   "name": "hatchway",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Deploy from your terminal. Approve with your wallet. Keep your keys.",
   "license": "MIT",
   "type": "module",

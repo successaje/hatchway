@@ -37,7 +37,8 @@ jobs:
           test "v$version" = "${GITHUB_REF_NAME}" || { echo "tag ${GITHUB_REF_NAME} != package v$version"; exit 1; }
       - run: pnpm lint && pnpm typecheck && pnpm build && pnpm test && pnpm test:integration
       - name: Pack
-        run: pnpm --filter hatchway pack --pack-destination "$RUNNER_TEMP"
+        # `pnpm --filter … pack` is refused as a recursive command by the pinned pnpm; pack in place.
+        run: pnpm -C packages/hatchway pack --pack-destination "$RUNNER_TEMP"
       - name: Publish with provenance
         run: npm install -g npm@latest && npm publish "$RUNNER_TEMP"/hatchway-*.tgz --provenance --access public
       - name: GitHub release
