@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-10
+
+Adds source verification to `hatchway deploy` and adapts `hatchway forge` to forge 1.10.
+
 ### Added
 
 - `hatchway deploy --verify` publishes the contract's source once the deployment is confirmed,
@@ -24,6 +28,13 @@ All notable changes to this project are documented here. The format follows
   (for example after a rejection or Ctrl+C), instead of failing after the wallet has connected,
   and points to `--start-fresh`. `--resume` is refused with those versions: forge resumes
   through the endpoint the earlier run saved, which was that run's closed session.
+- Dependencies: `viem` 2.58.1 and `open` 11.0.4; the signing page is built with Preact 11.2.
+
+### Security
+
+- `ws` 8.21.0, installed with viem, has advisory GHSA-37g9-w4hg-h9qr (memory exhaustion over a
+  WebSocket connection). Hatchway never opens a WebSocket, as its RPC client is HTTP(S) only, so
+  it is not exposed; the audit ignores the advisory until viem moves to `ws` 8.23.0 or later.
 
 ## [0.1.0] - 2026-11-01
 
@@ -67,5 +78,6 @@ Hardening from an independent review before release (details in
   terminal output are scrubbed of credentials and terminal escape sequences.
 - A wallet broadcast after a withdrawn request is detected and stops the run.
 
-[Unreleased]: https://github.com/successaje/hatchway/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/successaje/hatchway/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/successaje/hatchway/releases/tag/v0.1.1
 [0.1.0]: https://github.com/successaje/hatchway/releases/tag/v0.1.0
