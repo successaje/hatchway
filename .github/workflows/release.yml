@@ -1,9 +1,10 @@
 name: Release
 
-# Publishes to npm when a maintainer pushes a version tag (vX.Y.Z). Nothing is published
-# from branches or pull requests. Uses npm trusted publishing (OIDC): configure the
-# repository as a trusted publisher for the `hatchway` package on npmjs.com; no long-lived
-# npm token is stored in this repository.
+# Stages a release on npm when a maintainer pushes a version tag (vX.Y.Z). Nothing is staged
+# from branches or pull requests. Uses npm trusted publishing (OIDC), configured on npmjs.com
+# for this repository, this workflow and the `npm` environment, with stage-only access: the
+# staged version goes live only when a maintainer approves it with 2FA (npmjs.com, or
+# `npm stage approve <id>`). No long-lived npm token is stored in this repository.
 
 on:
   push:
@@ -39,8 +40,8 @@ jobs:
       - name: Pack
         # `pnpm --filter … pack` is refused as a recursive command by the pinned pnpm; pack in place.
         run: pnpm -C packages/hatchway pack --pack-destination "$RUNNER_TEMP"
-      - name: Publish with provenance
-        run: npm install -g npm@latest && npm publish "$RUNNER_TEMP"/hatchway-*.tgz --provenance --access public
+      - name: Stage on npm with provenance
+        run: npm install -g npm@latest && npm stage publish "$RUNNER_TEMP"/hatchway-*.tgz --provenance --access public
       - name: GitHub release
         env:
           GH_TOKEN: ${{ github.token }}

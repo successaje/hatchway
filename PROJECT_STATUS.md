@@ -109,10 +109,10 @@ to 0.1.0. The GitHub repository was made public the same day.
    results go in the release notes.
 2. **Hardhat 3 on a public testnet** (forge single- and multi-transaction runs on BNB Smart
    Chain Testnet are done).
-3. **Trusted publishing for later releases**: on npmjs.com, add `successaje/hatchway` with the
-   `release.yml` workflow and the `npm` environment as a trusted publisher for `hatchway`.
-   Until then, tag pushes cannot publish. Do not push a `v0.1.0` tag: 0.1.0 is already on npm,
-   so the workflow would fail; the next tag is `v0.1.1` or later.
+3. **Releases go through staged publishing.** Trusted publishing is configured on npmjs.com
+   (2026-12-14) for `successaje/hatchway`, `release.yml`, environment `npm`, stage-only: a tag
+   push stages the version, and a maintainer approves it with 2FA. Do not push a `v0.1.0` tag:
+   0.1.0 is already on npm.
 4. Windows end-to-end flows (integration tests use POSIX signals and `pgrep`; unit/security
    tests pass on Windows).
 5. Possible next features: persistent multi-run session (`connect` covers part of this),
