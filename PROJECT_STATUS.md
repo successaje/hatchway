@@ -1,14 +1,14 @@
 # Project status
 
-_Last updated: 2026-11-23._
+_Last updated: 2026-12-14._
 
 ## Summary
 
-Hatchway 0.1.0 is functionally complete for local and testnet use with Foundry and Hardhat 3,
+Hatchway 0.1.1 is functionally complete for local and testnet use with Foundry and Hardhat 3,
 verified end to end on Anvil with a deterministic test wallet, and across platforms in CI. A real
 MetaMask install ran two `hatchway forge` deployments (1 and 5 transactions) and one
 `hatchway deploy --verify` (verified on Sourcify) on BNB Smart Chain Testnet. It is
-**published on npm** as `hatchway` 0.1.0. The full MetaMask acceptance checklist has not been
+**published on npm** as `hatchway` 0.1.1. The full MetaMask acceptance checklist has not been
 run, and **Rabby is untested**.
 
 ## Completed
@@ -95,6 +95,14 @@ Hardhat on a public network, verification on Etherscan-family explorers, and Rab
 
 ## Release
 
+`hatchway@0.1.1` was published on 2026-12-14 through the release workflow: the `v0.1.1` tag on
+commit `7942547` ran the checks, staged the package with provenance via trusted publishing
+(stage-only), and created the [GitHub release](https://github.com/successaje/hatchway/releases/tag/v0.1.1);
+`finishr` approved the staged version with 2FA. npm's tarball (shasum
+`41e8a11fd407538cce690ad6d013fcdfa8294052`, 87 files) carries the provenance attestation
+([Sigstore entry](https://search.sigstore.dev/?logIndex=4395162400)), and a fresh
+`npm install hatchway@0.1.1` reports `0.1.1` and includes `deploy --verify`.
+
 `hatchway@0.1.0` was published to npm on 2026-11-01 by `finishr`, from a clean build of commit
 `a9d5548`. The published tarball's shasum (`73da48db035274f6ee9ef8dcb0a5c11b62936c08`, 87 files)
 matches the locally packed build, and a fresh `npm install hatchway@0.1.0` runs `version`,
@@ -132,4 +140,4 @@ to 0.1.0. The GitHub repository was made public the same day.
 
 Run the manual acceptance checklist with MetaMask and Rabby against Anvil (rejection, reload and
 account switching are the parts not yet seen with a real extension) and a Hardhat 3 run on BNB
-Smart Chain Testnet; fix anything they find, then release 0.1.1 through the tag workflow.
+Smart Chain Testnet; fix anything they find, then release 0.1.2 through the tag workflow.
