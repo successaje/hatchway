@@ -33,15 +33,15 @@ run, and **Rabby is untested**.
   with regression tests; see docs/research/security-considerations.md.
 - CI (all green on 2026-11-01, including forge 1.8.7 integration after the security fixes), release workflow with npm trusted publishing, Dependabot.
 
-## Latest verification (2026-11-01)
+## Latest verification (2026-12-14, release 0.1.1)
 
-| Suite                                                                                                  | Result | Where                                                                             |
-| ------------------------------------------------------------------------------------------------------ | ------ | --------------------------------------------------------------------------------- |
-| Unit + security (103 tests)                                                                            | Pass   | Local macOS arm64; CI Linux x64/arm64, macOS arm64/x64, Windows x64; Node 22 & 24 |
-| Integration: forge (13), Hardhat (8), engine (14), commands (8), forge timeout (1), packed tarball (3) | Pass   | Local (forge 1.6.0-nightly); CI Linux + macOS (forge 1.8.7)                       |
-| Browser E2E (Playwright, 12 tests)                                                                     | Pass   | Local; CI Linux                                                                   |
-| Lint, Prettier, TypeScript strict, build                                                               | Pass   | Local and CI                                                                      |
-| Production dependency audit                                                                            | Pass   | CI (one documented ignore: GHSA-mrhx-c7xc-m3w5)                                   |
+| Suite                                                                                                                               | Result | Where                                                                                       |
+| ----------------------------------------------------------------------------------------------------------------------------------- | ------ | ------------------------------------------------------------------------------------------- |
+| Unit + security (125 tests)                                                                                                         | Pass   | Local macOS arm64; CI Linux x64/arm64, macOS arm64/x64, Windows x64; Node 22 & 24           |
+| Integration: forge (16, 2 of them forge 1.10+ only), Hardhat (8), engine (14), commands (12), forge timeout (1), packed tarball (3) | Pass   | Local (forge 1.6.0-nightly); CI Linux + macOS (forge 1.10.1)                                |
+| Browser E2E (Playwright, 13 tests)                                                                                                  | Pass   | CI Linux (not run locally for 0.1.1: Playwright 1.65 needs a newer Chromium than installed) |
+| Lint, Prettier, TypeScript strict, build                                                                                            | Pass   | Local and CI                                                                                |
+| Production dependency audit                                                                                                         | Pass   | Local and CI (two documented ignores: GHSA-mrhx-c7xc-m3w5, GHSA-37g9-w4hg-h9qr)             |
 
 ### Real wallet on a public testnet
 
@@ -109,10 +109,10 @@ to 0.1.0. The GitHub repository was made public the same day.
    results go in the release notes.
 2. **Hardhat 3 on a public testnet** (forge single- and multi-transaction runs on BNB Smart
    Chain Testnet are done).
-3. **Trusted publishing for later releases**: on npmjs.com, add `successaje/hatchway` with the
-   `release.yml` workflow and the `npm` environment as a trusted publisher for `hatchway`.
-   Until then, tag pushes cannot publish. Do not push a `v0.1.0` tag: 0.1.0 is already on npm,
-   so the workflow would fail; the next tag is `v0.1.1` or later.
+3. **Releases go through staged publishing.** Trusted publishing is configured on npmjs.com
+   (2026-12-14) for `successaje/hatchway`, `release.yml`, environment `npm`, stage-only: a tag
+   push stages the version, and a maintainer approves it with 2FA. Do not push a `v0.1.0` tag:
+   0.1.0 is already on npm.
 4. Windows end-to-end flows (integration tests use POSIX signals and `pgrep`; unit/security
    tests pass on Windows).
 5. Possible next features: persistent multi-run session (`connect` covers part of this),

@@ -84,10 +84,18 @@ reported as passed / failed / unavailable and never implies safety.
 Runtime dependencies are deliberately few: `viem`, `picocolors`, `open` (and their trees).
 The signing page bundles only Preact. CI runs `pnpm audit --prod --audit-level high`.
 
-One advisory is ignored with justification: **GHSA-mrhx-c7xc-m3w5** (Zod memory exhaustion,
-fixed in 4.6.6). Zod is an _optional_ peer of `abitype` (used by viem) and is never imported by
-viem or Hatchway; it appears in the workspace only because Hardhat 3 depends on Zod 3. npm does
-not install optional peers for consumers. Re-evaluate when Hardhat moves to Zod ≥ 4.6.6.
+Two advisories are ignored with justification:
+
+- **GHSA-mrhx-c7xc-m3w5** (Zod memory exhaustion, fixed in 4.6.6). Zod is an _optional_ peer of
+  `abitype` (used by viem) and is never imported by viem or Hatchway; it appears in the workspace
+  only because Hardhat 3 depends on Zod 3. npm does not install optional peers for consumers.
+  Re-evaluate when Hardhat moves to Zod ≥ 4.6.6.
+- **GHSA-37g9-w4hg-h9qr** (`ws` memory exhaustion through unbounded automatic pong responses,
+  fixed in 8.23.0). viem 2.58 pins `ws` 8.21.0 for its WebSocket transport, so every install of
+  Hatchway, including consumers', gets that version. Hatchway never opens a WebSocket: its only
+  RPC client is a custom HTTP(S) transport (`src/evm/rpc.ts`), which refuses other URL schemes,
+  and the signing page bundles only Preact. A repository override would not reach consumers, so
+  the advisory is ignored rather than hidden. Re-evaluate when viem moves to `ws` ≥ 8.23.0.
 
 ## Open risks
 

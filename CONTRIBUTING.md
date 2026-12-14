@@ -58,5 +58,7 @@ macOS, and unit tests on Windows.
 1. Update the version in `packages/hatchway/package.json` and move "Unreleased" entries in
    `CHANGELOG.md` under the new version.
 2. Run the [manual acceptance test](docs/guides/manual-acceptance.md) with MetaMask and Rabby.
-3. Tag `vX.Y.Z` and push the tag. The release workflow tests, packs and publishes to npm with
-   provenance through trusted publishing, then creates a GitHub release.
+3. Tag `vX.Y.Z` and push the tag. The release workflow tests, packs and stages the version on
+   npm with provenance through trusted publishing (stage-only), then creates a GitHub release.
+4. Approve the staged version with 2FA on npmjs.com (the package's staged versions) or with
+   `npm stage approve <id>`. Until then it is not installable.
